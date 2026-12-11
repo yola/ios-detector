@@ -2,27 +2,30 @@
 
 /* global navigator */
 
-const nativeNavigator = navigator;
+const nativeUserAgent = navigator.userAgent;
 
 export const userAgents = require('./user-agents.json');
 
 /**
- * Overrides the native navigator object with the given user Agent string
+ * Overrides navigator.userAgent. Chrome does not allow replacing window.navigator.
  * @param {string} userAgent
  * @returns {void}
  */
 export function setUserAgent(userAgent) {
-  window.navigator = {
-    userAgent: userAgent
-  };
+  Object.defineProperty(navigator, 'userAgent', {
+    configurable: true,
+    get: function() {
+      return userAgent;
+    }
+  });
 }
 
 /**
- * Restores the native navigator object
+ * Restores the native user agent string
  * @returns {void}
  */
 export function restoreNavigator() {
-  window.navigator = nativeNavigator;
+  setUserAgent(nativeUserAgent);
 }
 
 /**
