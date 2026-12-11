@@ -37,11 +37,11 @@
     "jshint": "~2.9.0",
     "karma": "~6.4.2",
     "karma-browserify": "~8.1.0",
+    "karma-chrome-launcher": "~3.2.0",
     "karma-mocha": "~2.0.1",
-    "karma-phantomjs-launcher": "~1.0.0",
     "karma-spec-reporter": "~0.0.36",
     "mocha": "~5.2.0",
-    "phantomjs-prebuilt": "~2.1.0",
+    "puppeteer": "~24.15.0",
     "watchify": "~3.11.0"
   },
   "files": [
@@ -53,5 +53,8 @@
     "transform": [
       "babelify"
     ]
+  },
+  "allowScripts": {
+    "puppeteer@24.15.0": true
   }
 }
